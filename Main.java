@@ -13,7 +13,8 @@ public class Main {
             System.out.println("2. Park a Vehicle");
             System.out.println("3. Unpark a Vehicle");
             System.out.println("4. Display Occupied Parking Slots");
-            System.out.println("5. Exit");
+            System.out.println("5. Display Parking Summary & History");
+            System.out.println("6. Exit");
             System.out.print("Enter your choice: ");
             if (!scanner.hasNextLine()) {
                 break;
@@ -21,7 +22,7 @@ public class Main {
             try {
                 choice = Integer.parseInt(scanner.nextLine().trim());
             } catch (NumberFormatException e) {
-                System.out.println("Invalid choice. Please enter a number from 1 to 5.");
+                System.out.println("Invalid choice. Please enter a number from 1 to 6.");
                 continue;
             }
 
@@ -32,17 +33,33 @@ public class Main {
                     break;
                 case 2:
                     System.out.println();
-                    parkingSystem.parkVehicle(scanner);
+                    try {
+                        parkingSystem.parkVehicle(scanner);
+                    } catch (InvalidVehicleException | DuplicateVehicleException | ParkingFullException | InvalidSlotException e) {
+                        System.out.println("Error: " + e.getMessage());
+                    } catch (ParkingException e) {
+                        System.out.println("Parking error: " + e.getMessage());
+                    }
                     break;
                 case 3:
                     System.out.println();
-                    parkingSystem.unparkVehicle(scanner);
+                    try {
+                        parkingSystem.unparkVehicle(scanner);
+                    } catch (InvalidSlotException e) {
+                        System.out.println("Error: " + e.getMessage());
+                    } catch (ParkingException e) {
+                        System.out.println("Unparking error: " + e.getMessage());
+                    }
                     break;
                 case 4:
                     System.out.println();
-                    parkingSystem.diplayOccupiedSlots();
+                    parkingSystem.displayOccupiedSlots();
                     break;
                 case 5:
+                    System.out.println();
+                    parkingSystem.displayParkingSummaryAndHistory();
+                    break;
+                case 6:
                     parkingSystem.saveParkingData();
                     System.out.println();
                     System.out.println("Saved data. Exiting the system.");
@@ -50,8 +67,7 @@ public class Main {
                 default:
                     System.out.println("Invalid choice. Please try again.");
             }
-        } while (choice != 5);
-
+        } while (choice != 6);
 
         scanner.close();
     }
